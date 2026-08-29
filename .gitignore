@@ -1,0 +1,5 @@
+# Generated Alfred workflow archives
+*.alfredworkflow
+
+# macOS metadata
+.DS_Store
