@@ -26,6 +26,8 @@
 	<false/>
 	<key>name</key>
 	<string>Snap Studio Display Windows</string>
+	<key>version</key>
+	<string>1.0.0</string>
 	<key>objects</key>
 	<array>
 		<dict>
@@ -91,6 +93,6 @@
 		</dict>
 	</dict>
 	<key>webaddress</key>
-	<string></string>
+	<string>https://github.com/MrPickles/snap-windows-alfredworkflow</string>
 </dict>
 </plist>

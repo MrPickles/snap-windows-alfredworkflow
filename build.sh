@@ -16,8 +16,11 @@ fi
 temporary_directory=$(mktemp -d "${TMPDIR:-/tmp}/alfred-workflow-build.XXXXXX")
 trap 'rm -rf -- "$temporary_directory"' EXIT
 
-# Compile as a validation step; Alfred still receives the editable source file.
-osacompile -o "$temporary_directory/layout.scpt" layout.applescript
+# Compile as a local validation step; GitHub's runner does not have Chrome or
+# Obsidian installed, so release CI explicitly skips this app-aware check.
+if [[ "${SKIP_APPLESCRIPT_COMPILE:-0}" != "1" ]]; then
+	osacompile -o "$temporary_directory/layout.scpt" layout.applescript
+fi
 
 workflow_files=(info.plist layout.applescript)
 if [[ -f icon.png ]]; then
